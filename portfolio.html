@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetona.dev — Fullstack Developer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0e10;--cell:#18181c;--cell2:#111115;--border:#2a2a2e;
+  --text:#f0f0f0;--muted:#888;--dim:#555;
+  --accent:#6c6cff;--abg:rgba(108,108,255,.10);--aborder:rgba(108,108,255,.30);--atext:#9090ff;
+  --green:#5aba5a;--gbg:rgba(90,186,90,.12);--gborder:rgba(90,186,90,.30);
+  --amber:#e8a645;--ambg:rgba(232,166,69,.12);--amborder:rgba(232,166,69,.30);
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100vh;line-height:1.5}
+header{position:sticky;top:0;z-index:100;background:rgba(14,14,16,.9);backdrop-filter:blur(12px);border-bottom:.5px solid var(--border);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px}
+nav a{font-size:13px;color:var(--dim);text-decoration:none;padding:5px 12px;border-radius:20px;transition:all .15s;cursor:pointer}
+nav a:hover{color:var(--text);background:var(--cell)}
+nav a.active{color:var(--atext);background:var(--abg)}
+.badge{font-size:11px;padding:5px 14px;border-radius:20px;background:var(--gbg);border:.5px solid var(--gborder);color:var(--green);display:flex;align-items:center;gap:6px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+main{max-width:1100px;margin:0 auto;padding:2rem}
+section{display:none}
+section.active{display:block}
+.bento{display:grid;gap:12px}
+.c3{grid-template-columns:2fr 1fr 1fr}
+.c2{grid-template-columns:1fr 1fr}
+.c2b{grid-template-columns:3fr 2fr}
+.c3e{grid-template-columns:1fr 1fr 1fr}
+.gt{margin-top:12px}
+.cell{background:var(--cell);border:.5px solid var(--border);border-radius:12px;padding:18px}
+.cell.ac{border-color:var(--aborder)}
+.clabel{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.ctitle{font-size:15px;font-weight:500;color:var(--text)}
+.csub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.avrow{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.av{width:54px;height:54px;border-radius:50%;background:var(--abg);border:1.5px solid var(--aborder);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--atext);flex-shrink:0}
+.aname{font-size:18px;font-weight:600;color:var(--text)}
+.arole{font-size:12px;color:var(--muted);margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--abg);border:.5px solid var(--aborder);color:var(--atext)}
+.pill.g{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--muted)}
+.pill.gr{background:var(--gbg);border-color:var(--gborder);color:var(--green)}
+.pill.am{background:var(--ambg);border-color:var(--amborder);color:var(--amber)}
+.metric-big{font-size:38px;font-weight:600;color:var(--text);line-height:1}
+.metric-lbl{font-size:12px;color:var(--dim);margin-top:6px}
+.metric-sub{font-size:11px;color:var(--green);margin-top:4px}
+.tl{display:flex;flex-direction:column}
+.tli{display:flex;gap:12px;padding-bottom:14px}
+.tli:last-child{padding-bottom:0}
+.tleft{display:flex;flex-direction:column;align-items:center;width:14px}
+.tdot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:3px}
+.tline{flex:1;width:1px;background:var(--border);margin-top:4px}
+.tli:last-child .tline{display:none}
+.tyr{font-size:11px;color:var(--dim);margin-bottom:2px}
+.ttitle{font-size:13px;font-weight:500;color:var(--text)}
+.tsub{font-size:11px;color:var(--muted);margin-top:2px}
+.srow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.sname{font-size:12px;color:var(--muted);width:90px;flex-shrink:0}
+.strack{flex:1;height:5px;border-radius:3px;background:var(--cell2);overflow:hidden}
+.sfill{height:100%;border-radius:3px;background:var(--accent)}
+.sfill.g{background:var(--green)}
+.sfill.am{background:var(--amber)}
+.spct{font-size:11px;color:var(--dim);width:32px;text-align:right}
+.exp-item{padding:14px 0;border-bottom:.5px solid var(--border)}
+.exp-item:last-child{border-bottom:none;padding-bottom:0}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.exp-title{font-size:14px;font-weight:500;color:var(--text)}
+.exp-co{font-size:13px;color:var(--atext)}
+.exp-date{font-size:11px;color:var(--dim);white-space:nowrap;flex-shrink:0}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.exp-ul li{font-size:12px;color:var(--muted);padding-left:12px;position:relative;line-height:1.5}
+.exp-ul li::before{content:'·';position:absolute;left:0;color:var(--atext)}
+.stacks{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.st{font-size:10px;padding:2px 8px;border-radius:4px;background:var(--cell2);border:.5px solid var(--border);color:var(--dim)}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.wd{text-align:center}
+.wdl{font-size:9px;color:var(--dim);margin-bottom:4px;text-transform:uppercase}
+.wdb{height:36px;border-radius:8px;background:var(--cell2);border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);cursor:pointer;transition:all .15s;user-select:none}
+.wdb:hover{border-color:var(--aborder)}
+.wdb.done{background:var(--gbg);border-color:var(--gborder);color:var(--green);font-size:16px}
+.wdb.today{border:1.5px solid var(--aborder);background:var(--abg);color:var(--atext);font-weight:600}
+.wdb.medir{border-color:rgba(232,166,69,.4);color:var(--amber);font-size:9px}
+.mrow{display:flex;gap:10px;margin-top:14px}
+.mbox{flex:1;background:var(--cell2);border:.5px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.minput{font-size:26px;font-weight:600;color:var(--text);width:100%;background:transparent;border:none;outline:none;text-align:center}
+.mu{font-size:11px;color:var(--dim)}
+.mdelta{font-size:11px;margin-top:3px}
+.dpos{color:var(--green)}.dneg{color:#e05a5a}.dneu{color:var(--dim)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hitem{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--cell2);border:.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;font-size:12px;color:var(--muted)}
+.hitem:hover{border-color:var(--aborder)}
+.hitem.done{border-color:var(--gborder);color:var(--green);background:var(--gbg)}
+.pbar{height:4px;border-radius:2px;background:var(--cell2);overflow:hidden;margin-top:10px}
+.pfill{height:100%;border-radius:2px;background:var(--accent);transition:width .4s}
+.htbl{width:100%;border-collapse:collapse;margin-top:10px}
+.htbl th{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;text-align:left;border-bottom:.5px solid var(--border)}
+.htbl td{font-size:12px;color:var(--muted);padding:7px 8px;border-bottom:.5px solid rgba(42,42,46,.5)}
+.htbl td:first-child{color:var(--dim);font-size:11px}
+.val{color:var(--text);font-weight:500}
+.chg.pos{color:var(--green)}.chg.neg{color:#e05a5a}
+.btn-save{margin-top:12px;padding:8px 20px;border-radius:8px;background:var(--abg);border:.5px solid var(--aborder);color:var(--atext);font-size:13px;cursor:pointer;transition:all .15s;width:100%}
+.btn-save:hover{background:rgba(108,108,255,.2)}
+.crow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--border);font-size:13px}
+.crow:last-child{border-bottom:none}
+.cicon{width:32px;height:32px;border-radius:8px;background:var(--abg);border:.5px solid var(--aborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.clbl2{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.cval{color:var(--text);font-size:13px;margin-top:1px}
+@media(max-width:800px){.c3,.c3e{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:500px){.c3,.c2,.c3e,.c2b{grid-template-columns:1fr}main{padding:1rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Ve<span>tona</span>.dev</div>
+  <nav>
+    <a class="active" onclick="goTo('inicio',this)">inicio</a>
+    <a onclick="goTo('proyectos',this)">proyectos</a>
+    <a onclick="goTo('skills',this)">skills</a>
+    <a onclick="goTo('experiencia',this)">experiencia</a>
+    <a onclick="goTo('planificador',this)">planificador</a>
+    <a onclick="goTo('contacto',this)">contacto</a>
+  </nav>
+  <div class="badge">disponible</div>
+</header>
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="active">
+  <div class="bento c3">
+    <div class="cell ac">
+      <div class="avrow">
+        <div class="av">F</div>
+        <div><div class="aname">Fabián Andrés</div><div class="arole">Fullstack Developer · Santiago, Chile</div></div>
+      </div>
+      <div class="csub">Contador reconvertido en dev. Desde 2017 construyendo APIs, portales web y sistemas que realmente funcionan. Banca, retail, finanzas, automatización.</div>
+      <div class="pills">
+        <span class="pill">.NET Core 8</span><span class="pill">Angular</span><span class="pill">React.js</span>
+        <span class="pill g">SQL Server</span><span class="pill g">Oracle</span><span class="pill g">Azure</span>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Años de experiencia</div>
+      <div class="metric-big">8+</div>
+      <div class="metric-lbl">desde 2017</div>
+      <div class="metric-sub">Java · ETL → .NET · Angular</div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Empresas</div>
+      <div class="metric-big">8</div>
+      <div class="metric-lbl">proyectos y empleos</div>
+      <div class="metric-sub">banca · retail · finanzas</div>
+    </div>
+  </div>
+  <div class="bento c3e gt">
+    <div class="cell">
+      <div class="clabel">Logro</div>
+      <div style="font-size:22px;font-weight:600;color:var(--atext);margin-bottom:4px">−30%</div>
+      <div class="ctitle">Tiempo de procesamiento</div>
+      <div class="csub" style="margin-top:4px">Tickets Angular+.NET · Dulzuras Rena</div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Logro</div>
+      <div style="font-size:22px;font-weight:600;color:var(--atext);margin-bottom:4px">−25%</div>
+      <div class="ctitle">Recuperación de datos BD</div>
+      <div class="csub" style="margin-top:4px">SP y procedures · Birchman Consultores</div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Logro</div>
+      <div style="font-size:22px;font-weight:600;color:var(--atext);margin-bottom:4px">+20%</div>
+      <div class="ctitle">Eficiencia del portal</div>
+      <div class="csub" style="margin-top:4px">Mejoras Angular · MM Servicios</div>
+    </div>
+  </div>
+  <div class="bento c2b gt">
+    <div class="cell">
+      <div class="clabel">Historia</div>
+      <div class="tl">
+        <div class="tli"><div class="tleft"><div class="tdot"></div><div class="tline"></div></div><div><div class="tyr">2017</div><div class="ttitle">Programador Java + ETL</div><div class="tsub">Vector ITC · Terminal Santander · Uruguay y Puerto Rico</div></div></div>
+        <div class="tli"><div class="tleft"><div class="tdot"></div><div class="tline"></div></div><div><div class="tyr">2019</div><div class="ttitle">Analista de Datos + Angular</div><div class="tsub">Kibernum · Banco Estado · Penta Financiero</div></div></div>
+        <div class="tli"><div class="tleft"><div class="tdot"></div><div class="tline"></div></div><div><div class="tyr">2021</div><div class="ttitle">Programador .NET</div><div class="tsub">Softtek Chile · gestión de compras · integración Getnet/Santander</div></div></div>
+        <div class="tli"><div class="tleft"><div class="tdot"></div><div class="tline"></div></div><div><div class="tyr">2023</div><div class="ttitle">Freelance Fullstack</div><div class="tsub">Birchman · Repuestos Susana · MM Servicios · Dulzuras Rena</div></div></div>
+        <div class="tli"><div class="tleft"><div class="tdot"></div></div><div><div class="tyr">2025</div><div class="ttitle">Libertad financiera</div><div class="tsub">Proyectos propios · Huerto ESP32 · portafolio</div></div></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Formación</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px">
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--text)">DUOC UC</div>
+          <div style="font-size:12px;color:var(--atext);margin-top:2px">Analista Programador Computacional</div>
+        </div>
+        <div style="height:.5px;background:var(--border)"></div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--text)">Técnico Nivel Medio</div>
+          <div style="font-size:12px;color:var(--atext);margin-top:2px">Contabilidad</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:2px">Base para entender el negocio desde adentro</div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="clabel">Metodologías y herramientas</div>
+        <div class="pills" style="margin-top:6px">
+          <span class="pill g">Scrum</span><span class="pill g">Kanban</span><span class="pill g">Git</span><span class="pill g">GitHub / GitLab</span><span class="pill g">Postman</span><span class="pill g">Jira</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="bento c2">
+    <div class="cell ac">
+      <div class="clabel">Proyecto activo</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></span><div class="ctitle">Motor_VentasAPI</div></div>
+      <div class="csub">API REST para motor de ventas médicas. Refactor hacia Clean Architecture en .NET 8. Proyecto en empresa con contrato permanente.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill">.NET 8</span><span class="pill">Clean Architecture</span><span class="pill g">MySQL</span><span class="pill g">REST API</span></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Proyecto personal</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span><div class="ctitle">Huerto en tu Hogar</div></div>
+      <div class="csub">Automatización hidropónica con ESP32. Control de riego, sensores de humedad y temperatura. IoT aplicado al huerto en casa.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill gr">ESP32</span><span class="pill gr">IoT</span><span class="pill g">C++</span><span class="pill g">Sensores</span></div>
+    </div>
+  </div>
+  <div class="bento c2 gt">
+    <div class="cell">
+      <div class="clabel">Dulzuras Rena y Raffis · 2024–2026</div>
+      <div class="ctitle">Sistema POS + Caja</div>
+      <div class="csub">React.js para impresión de tickets de caja. API .NET Core para integración con impresora y flujo de efectivo. Redujo 30% el tiempo de procesamiento.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill">React.js</span><span class="pill">.NET Core 8</span><span class="pill g">SQL Server</span><span class="pill g">TypeScript</span></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Kibernum / Penta Financiero · 2020–2021</div>
+      <div class="ctitle">Portal financiero SII</div>
+      <div class="csub">Visualización automática de facturas desde el SII en portal Angular. API .NET y SQL Server para gestión de datos financieros de Penta.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill">Angular</span><span class="pill">.NET Core 8</span><span class="pill g">SQL Server</span><span class="pill g">SII</span></div>
+    </div>
+  </div>
+  <div class="bento c2 gt">
+    <div class="cell">
+      <div class="clabel">Vector ITC / Santander · 2017–2019</div>
+      <div class="ctitle">Core bancario Java</div>
+      <div class="csub">Terminal Financiero Santander para Uruguay y Puerto Rico. Migración JDK 1.3→1.8 y procesos ETL en Informatica PowerCenter.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill am">Java</span><span class="pill am">SpringBoot</span><span class="pill g">ETL</span><span class="pill g">Informatica</span></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Birchman / MM Servicios · 2023–2024</div>
+      <div class="ctitle">Portales empresariales + RPA</div>
+      <div class="csub">Portales Angular con .NET y Oracle. Integración Blue Prism RPA y Azure Storage. Mejora de 25% en recuperación de datos BD.</div>
+      <div class="pills" style="margin-top:10px"><span class="pill">Angular</span><span class="pill">.NET</span><span class="pill g">Oracle</span><span class="pill g">Azure</span><span class="pill g">Blue Prism</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="bento c2">
+    <div class="cell">
+      <div class="clabel">Backend</div>
+      <div class="srow"><div class="sname">.NET Core/8</div><div class="strack"><div class="sfill" style="width:90%"></div></div><div class="spct">90%</div></div>
+      <div class="srow"><div class="sname">C#</div><div class="strack"><div class="sfill" style="width:88%"></div></div><div class="spct">88%</div></div>
+      <div class="srow"><div class="sname">API REST</div><div class="strack"><div class="sfill" style="width:85%"></div></div><div class="spct">85%</div></div>
+      <div class="srow"><div class="sname">Java</div><div class="strack"><div class="sfill am" style="width:65%"></div></div><div class="spct">65%</div></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Frontend</div>
+      <div class="srow"><div class="sname">Angular</div><div class="strack"><div class="sfill" style="width:85%"></div></div><div class="spct">85%</div></div>
+      <div class="srow"><div class="sname">TypeScript</div><div class="strack"><div class="sfill" style="width:82%"></div></div><div class="spct">82%</div></div>
+      <div class="srow"><div class="sname">React.js</div><div class="strack"><div class="sfill" style="width:65%"></div></div><div class="spct">65%</div></div>
+      <div class="srow"><div class="sname">JavaScript</div><div class="strack"><div class="sfill" style="width:78%"></div></div><div class="spct">78%</div></div>
+    </div>
+  </div>
+  <div class="bento c2 gt">
+    <div class="cell">
+      <div class="clabel">Bases de datos</div>
+      <div class="srow"><div class="sname">SQL Server</div><div class="strack"><div class="sfill g" style="width:88%"></div></div><div class="spct">88%</div></div>
+      <div class="srow"><div class="sname">Oracle</div><div class="strack"><div class="sfill g" style="width:78%"></div></div><div class="spct">78%</div></div>
+      <div class="srow"><div class="sname">MySQL</div><div class="strack"><div class="sfill g" style="width:75%"></div></div><div class="spct">75%</div></div>
+      <div class="srow"><div class="sname">MongoDB</div><div class="strack"><div class="sfill g" style="width:50%"></div></div><div class="spct">50%</div></div>
+      <div style="margin-top:12px"><div class="clabel" style="margin-bottom:6px">Consultas avanzadas</div>
+      <div class="pills"><span class="pill g">SP</span><span class="pill g">Packages</span><span class="pill g">Triggers</span><span class="pill g">Joins</span><span class="pill g">Group By</span><span class="pill g">Having</span></div></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Cloud y automatización</div>
+      <div class="srow"><div class="sname">Azure</div><div class="strack"><div class="sfill am" style="width:72%"></div></div><div class="spct">72%</div></div>
+      <div class="srow"><div class="sname">ETL PowerCenter</div><div class="strack"><div class="sfill am" style="width:68%"></div></div><div class="spct">68%</div></div>
+      <div class="srow"><div class="sname">Blue Prism RPA</div><div class="strack"><div class="sfill am" style="width:55%"></div></div><div class="spct">55%</div></div>
+      <div class="srow"><div class="sname">Firebase</div><div class="strack"><div class="sfill am" style="width:50%"></div></div><div class="spct">50%</div></div>
+      <div class="srow"><div class="sname">ESP32 / IoT</div><div class="strack"><div class="sfill g" style="width:55%"></div></div><div class="spct">55%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="bento c2">
+    <div class="cell">
+      <div class="clabel">Experiencia reciente</div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador Angular / React.js</div><div class="exp-co">Dulzuras Rena y Raffis</div></div><div class="exp-date">10/2024–02/2026</div></div>
+        <ul class="exp-ul"><li>Sistema de tickets React.js para operaciones de caja</li><li>API .NET Core · integración impresora y flujo de caja</li><li>SP SQL Server · reducción 30% tiempo de procesamiento</li></ul>
+        <div class="stacks"><span class="st">.NET Core 8</span><span class="st">React.js</span><span class="st">SQL Server</span><span class="st">TypeScript</span></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador Angular</div><div class="exp-co">MM Servicios Profesionales Ltda</div></div><div class="exp-date">06/2024–08/2024</div></div>
+        <ul class="exp-ul"><li>Mejoras portal privado Angular · endpoints .NET Oracle</li><li>RPA Blue Prism · Azure Storage</li></ul>
+        <div class="stacks"><span class="st">.NET 4.5</span><span class="st">Angular</span><span class="st">Oracle</span><span class="st">Azure</span><span class="st">Blue Prism</span></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador Angular</div><div class="exp-co">Birchman Consultores</div></div><div class="exp-date">10/2023–04/2024</div></div>
+        <ul class="exp-ul"><li>Portal web empresarial Angular · SP SQL Server</li><li>Azure Insights · reducción 25% recuperación BD</li></ul>
+        <div class="stacks"><span class="st">.NET Core</span><span class="st">Angular</span><span class="st">SQL Server</span><span class="st">Azure</span></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Experiencia anterior</div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador .NET</div><div class="exp-co">Repuestos Susana</div></div><div class="exp-date">05/2023–08/2023</div></div>
+        <ul class="exp-ul"><li>Portal Angular + API .NET · SQL Server multi-sucursal</li><li>Firebase + Azure Storage · Blue Prism</li></ul>
+        <div class="stacks"><span class="st">.NET Core</span><span class="st">Angular</span><span class="st">Firebase</span><span class="st">Azure</span></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador .NET</div><div class="exp-co">Softtek Chile Ltda</div></div><div class="exp-date">02/2021–12/2022</div></div>
+        <ul class="exp-ul"><li>Sistema gestión compras · integración Getnet (Banco Santander)</li><li>Consultas avanzadas SQL Server</li></ul>
+        <div class="stacks"><span class="st">.NET</span><span class="st">SQL Server</span><span class="st">Getnet API</span><span class="st">C#</span></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador Angular + Analista Datos</div><div class="exp-co">Kibernum</div></div><div class="exp-date">11/2019–01/2021</div></div>
+        <ul class="exp-ul"><li>Portal financiero Penta · facturas SII automatizadas</li><li>Procesos batch/bash · Oracle SQL Server · Banco Estado</li></ul>
+        <div class="stacks"><span class="st">Angular</span><span class="st">.NET Core 8</span><span class="st">Oracle</span><span class="st">SQL Server</span></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><div><div class="exp-title">Programador Java + ETL</div><div class="exp-co">Vector ITC Group</div></div><div class="exp-date">03/2017–10/2019</div></div>
+        <ul class="exp-ul"><li>Terminal Financiero Santander · Uruguay y Puerto Rico</li><li>Migración JDK 1.3→1.8 · ETL Informatica PowerCenter</li></ul>
+        <div class="stacks"><span class="st">Java</span><span class="st">SpringBoot</span><span class="st">Informatica</span><span class="st">ETL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANIFICADOR -->
+<section id="planificador">
+  <div class="bento c2">
+    <div class="cell">
+      <div class="clabel">Semana actual · clic para marcar día</div>
+      <div class="wgrid" id="weekGrid"></div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px"><span>Días completados</span><span id="wProg">0 / 7</span></div>
+        <div class="pbar"><div class="pfill" id="wBar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Hábitos de hoy · clic para marcar</div>
+      <div class="hgrid" id="habGrid">
+        <div class="hitem" onclick="toggleHabit(this,'ejercicio')"><span>🏃</span> Ejercicio</div>
+        <div class="hitem" onclick="toggleHabit(this,'agua')"><span>💧</span> Agua (2L)</div>
+        <div class="hitem" onclick="toggleHabit(this,'lectura')"><span>📖</span> Lectura</div>
+        <div class="hitem" onclick="toggleHabit(this,'codigo')"><span>💻</span> Código personal</div>
+        <div class="hitem" onclick="toggleHabit(this,'comida')"><span>🥗</span> Comida sana</div>
+        <div class="hitem" onclick="toggleHabit(this,'descanso')"><span>😴</span> Dormir 7h+</div>
+      </div>
+      <div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px"><span>Hábitos completados hoy</span><span id="hProg">0 / 6</span></div>
+        <div class="pbar"><div class="pfill" id="hBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bento c2 gt">
+    <div class="cell">
+      <div class="clabel">Medición semanal · domingo o lunes</div>
+      <div class="mrow">
+        <div class="mbox">
+          <input class="minput" type="number" id="iPeso" placeholder="78.4" step="0.1">
+          <div class="mu">kg · peso</div>
+          <div class="mdelta dneu" id="dPeso">—</div>
+        </div>
+        <div class="mbox">
+          <input class="minput" type="number" id="iCintura" placeholder="89" step="0.5">
+          <div class="mu">cm · cintura</div>
+          <div class="mdelta dneu" id="dCintura">—</div>
+        </div>
+      </div>
+      <button class="btn-save" onclick="guardar()">Guardar medición</button>
+    </div>
+    <div class="cell">
+      <div class="clabel">Metas de la semana</div>
+      <div id="metasList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <input type="text" id="metaInput" placeholder="Agregar meta..." style="flex:1;font-size:12px;background:var(--cell2);border:.5px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);outline:none">
+        <button onclick="addMeta()" style="padding:0 14px;font-size:13px;border-radius:6px;background:var(--abg);border:.5px solid var(--aborder);color:var(--atext);cursor:pointer">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="cell gt">
+    <div class="clabel">Historial de mediciones</div>
+    <table class="htbl">
+      <thead><tr><th>Semana</th><th>Peso (kg)</th><th>Cambio</th><th>Cintura (cm)</th><th>Cambio</th></tr></thead>
+      <tbody id="histBody"><tr><td colspan="5" style="color:var(--dim);text-align:center;padding:20px;font-size:12px">Sin registros aún. ¡Empieza este domingo!</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="bento c2">
+    <div class="cell ac">
+      <div class="clabel">Contacto directo</div>
+      <div class="ctitle" style="margin-bottom:16px">¿Construimos algo juntos?</div>
+      <div class="crow"><div class="cicon">📧</div><div><div class="clbl2">Email</div><div class="cval">fabianfelipeandres@gmail.com</div></div></div>
+      <div class="crow"><div class="cicon">📍</div><div><div class="clbl2">Ubicación</div><div class="cval">San Joaquín, Santiago · Chile</div></div></div>
+      <div class="crow"><div class="cicon">💼</div><div><div class="clbl2">LinkedIn</div><div class="cval" style="color:var(--atext)">/in/fabian-andres-dev</div></div></div>
+      <div class="crow"><div class="cicon">🐙</div><div><div class="clbl2">GitHub</div><div class="cval" style="color:var(--atext)">github.com/vetona</div></div></div>
+    </div>
+    <div class="cell">
+      <div class="clabel">Disponibilidad</div>
+      <div style="padding:12px;background:var(--gbg);border:.5px solid var(--gborder);border-radius:10px;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:500;color:var(--green)">Disponible ahora</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Proyectos freelance · consultorías · contratos</div>
+      </div>
+      <div class="clabel" style="margin-bottom:8px">Servicios</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;color:var(--muted)">🟣 Desarrollo .NET Core / 8 (C#) y Angular</div>
+        <div style="font-size:12px;color:var(--muted)">🟣 APIs REST y arquitectura Clean / CQRS</div>
+        <div style="font-size:12px;color:var(--muted)">🟢 Optimización SQL Server · Oracle · MySQL</div>
+        <div style="font-size:12px;color:var(--muted)">🟡 Integración Azure · ETL · automatización</div>
+        <div style="font-size:12px;color:var(--muted)">🟡 Proyectos IoT con ESP32</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+function goTo(id,el){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active')}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+const DIAS=['lun','mar','mié','jue','vie','sáb','dom'];
+function wk(){const d=new Date(),y=d.getFullYear(),w=Math.ceil(((d-new Date(y,0,1))/86400000+new Date(y,0,1).getDay()+1)/7);return'wk_'+y+'_'+w}
+function todayIdx(){return(new Date().getDay()+6)%7}
+function renderWeek(){const g=document.getElementById('weekGrid');g.innerHTML='';const done=ld(wk(),{}),today=todayIdx();DIAS.forEach((d,i)=>{const div=document.createElement('div');div.className='wd';const isDone=done[i],isToday=i===today,isDom=i===6;let cls='wdb'+(isDone?' done':isToday?' today':isDom?' medir':'');div.innerHTML=`<div class="wdl">${d}</div><div class="${cls}" onclick="toggleDay(${i})">${isDone?'✓':isToday?'hoy':isDom?'medir':''}</div>`;g.appendChild(div)});updWk()}
+function toggleDay(i){const d=ld(wk(),{});d[i]=!d[i];sv(wk(),d);renderWeek()}
+function updWk(){const d=ld(wk(),{}),n=Object.values(d).filter(Boolean).length;document.getElementById('wProg').textContent=n+' / 7';document.getElementById('wBar').style.width=Math.round(n/7*100)+'%'}
+function toggleHabit(el,k){const t=new Date().toISOString().split('T')[0],h=ld('hab_'+t,{});h[k]=!h[k];sv('hab_'+t,h);el.classList.toggle('done',h[k]);updHab()}
+function loadHabits(){const t=new Date().toISOString().split('T')[0],h=ld('hab_'+t,{});document.querySelectorAll('#habGrid .hitem').forEach(el=>{const m=el.getAttribute('onclick').match(/'([^']+)'\)/);if(m)el.classList.toggle('done',!!h[m[1]])});updHab()}
+function updHab(){const t=new Date().toISOString().split('T')[0],h=ld('hab_'+t,{}),n=Object.values(h).filter(Boolean).length;document.getElementById('hProg').textContent=n+' / 6';document.getElementById('hBar').style.width=Math.round(n/6*100)+'%'}
+function guardar(){const p=parseFloat(document.getElementById('iPeso').value),c=parseFloat(document.getElementById('iCintura').value);if(isNaN(p)&&isNaN(c)){alert('Ingresa al menos un valor');return}const hist=ld('med',[]),hoy=new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'});hist.unshift({f:hoy,p:isNaN(p)?null:p,c:isNaN(c)?null:c});sv('med',hist);renderHist();calcDeltas()}
+function calcDeltas(){const h=ld('med',[]);if(h.length>=2){const n=h[0],p=h[1];if(n.p&&p.p){const d=(n.p-p.p).toFixed(1),el=document.getElementById('dPeso');el.textContent=(d>0?'+':'')+d+' kg vs anterior';el.className='mdelta '+(d<0?'dpos':d>0?'dneg':'dneu')}if(n.c&&p.c){const d=(n.c-p.c).toFixed(1),el=document.getElementById('dCintura');el.textContent=(d>0?'+':'')+d+' cm vs anterior';el.className='mdelta '+(d<0?'dpos':d>0?'dneg':'dneu')}}}
+function renderHist(){const h=ld('med',[]),tb=document.getElementById('histBody');if(!h.length){tb.innerHTML='<tr><td colspan="5" style="color:var(--dim);text-align:center;padding:20px;font-size:12px">Sin registros aún. ¡Empieza este domingo!</td></tr>';return}tb.innerHTML=h.map((r,i)=>{const pv=h[i+1],dp=pv&&r.p&&pv.p?(r.p-pv.p).toFixed(1):'—',dc=pv&&r.c&&pv.c?(r.c-pv.c).toFixed(1):'—';return`<tr><td>${r.f}</td><td class="val">${r.p??'—'}</td><td class="chg ${dp!=='—'?(dp<0?'pos':'neg'):''}">${dp!=='—'?(dp>0?'+':'')+dp:'—'}</td><td class="val">${r.c??'—'}</td><td class="chg ${dc!=='—'?(dc<0?'pos':'neg'):''}">${dc!=='—'?(dc>0?'+':'')+dc:'—'}</td></tr>`}).join('')}
+function addMeta(){const inp=document.getElementById('metaInput'),t=inp.value.trim();if(!t)return;const m=ld('metas',[]);m.push({t,d:false});sv('metas',m);inp.value='';renderMetas()}
+function toggleMeta(i){const m=ld('metas',[]);m[i].d=!m[i].d;sv('metas',m);renderMetas()}
+function renderMetas(){const m=ld('metas',[]),l=document.getElementById('metasList');if(!m.length){l.innerHTML='<div style="font-size:12px;color:var(--dim)">Sin metas aún. Agrega una.</div>';return}l.innerHTML=m.map((x,i)=>`<div onclick="toggleMeta(${i})" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:${x.d?'var(--gbg)':'var(--cell2)'};border:.5px solid ${x.d?'var(--gborder)':'var(--border)'};border-radius:8px;cursor:pointer;font-size:12px;color:${x.d?'var(--green)':'var(--muted)'}"><span>${x.d?'✓':'○'}</span>${x.t}</div>`).join('')}
+document.addEventListener('DOMContentLoaded',()=>{renderWeek();loadHabits();renderHist();calcDeltas();renderMetas()});
+</script>
+</body>
+</html>
